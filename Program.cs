@@ -1,11 +1,7 @@
 ﻿using Xerxes;
 
-OllamaHandler handler = new();
+ApplicationConfiguration.Initialize();
 
-await handler.CreateChat();
-
-while (true)
-{
-    bool shouldExit = await handler.Update();
-    if (shouldExit) break;
-}
+ChatUI ui = new();
+ChatUI.Init();
+Application.Run(ui);

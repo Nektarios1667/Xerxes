@@ -26,38 +26,36 @@ internal class OllamaHandler
 
         string behaviors = GetBehaviors();
 
-        CurrentChat = new Chat(APIClient, $"You are a Windows PC Assistant named Xerxes. Do not use any markdown in your responses, but rather plain text. Your personality is a calm and confident, and you occasionaly throw in some smart, witty humor.\n{behaviors}\n{customInstructions}")
+        CurrentChat = new Chat(APIClient, $"You are a Windows PC Assistant named Xerxes. Your personality is a calm and confident, and you occasionaly throw in some smart, witty humor.\n{behaviors}\n{customInstructions}")
         {
             AllowRecursiveToolCalls = true,
+            Think = false,
             Options = new OllamaSharp.Models.RequestOptions
             {
                 NumCtx = 8192,
-                Temperature = 0.2f,
-                TopP = 0.9f,
-                TopK = 40,
-                NumPredict = 1024,
-                RepeatPenalty = 1.1f,
+                Temperature = 0.8f,
+                TopP = 0.8f,
+                TopK = 30,
+                NumPredict = 512,
+                RepeatPenalty = 1.2f,
             }
         };
         CurrentChat.OnToolCall += (_, call) =>
         {
-            ChatHandler.Output($"[Tool] {call.Function?.Name}");
+            ChatHandler.Output($"[{call.Function?.Name}]");
         };
 
-            ChatHandler.Output(" __  _______ ____  __  _______ ____  \n \\ \\/ / ____|  _ \\ \\ \\/ / ____/ ___| \n  \\  /|  _| | |_) | \\  /|  _| \\___ \\ \n  /  \\| |___|  _ <  /  \\| |___ ___) |\n /_/\\_\\_____|_| \\_\\/_/\\_\\_____|____/\n");
+        ChatHandler.Output(" __  _______ ____  __  _______ ____  \n \\ \\/ / ____|  _ \\ \\ \\/ / ____/ ___| \n  \\  /|  _| | |_) | \\  /|  _| \\___ \\ \n  /  \\| |___|  _ <  /  \\| |___ ___) |\n /_/\\_\\_____|_| \\_\\/_/\\_\\_____|____/\n", plaintext: true);
         ChatHandler.Output("Connected to Xerxes. You can now start chatting with the assistant.");
         ChatHandler.Output("Type 'exit' to quit.\n");
     }
 
 
-    public async Task<bool> Update()
+    public async Task<bool> SendMessage(string message)
     {
         if (CurrentChat == null) return true;
 
-        ChatHandler.Output("User: ", newline: false);
-
-        string input = Console.ReadLine() ?? "";
-        if (input.ToLower() == "exit")
+        if (message.ToLower() == "exit")
         {
             ChatHandler.Output("Exiting chat...");
             CurrentChat = null;
@@ -65,13 +63,13 @@ internal class OllamaHandler
 
             return true;
         }
-
-        ChatHandler.Output("Xerxes: ", newline: true);
-        await foreach (var token in CurrentChat!.SendAsync(input, tools))
+        ChatHandler.Output("**Xerxes:** [...]", newline: true);
+        StringBuilder outputSb = new();
+        await foreach (var token in CurrentChat!.SendAsync(message, tools))
         {
-            ChatHandler.Output(token, newline: false);
+            outputSb.Append(token);
         }
-        ChatHandler.Output(""); // New line after the response
+        ChatHandler.Output(outputSb.ToString());
         return false;
     }
 
