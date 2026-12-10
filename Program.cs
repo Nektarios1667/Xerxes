@@ -2,7 +2,7 @@
 
 OllamaHandler handler = new();
 
-handler.CreateChat();
+await handler.CreateChat();
 
 while (true)
 {
