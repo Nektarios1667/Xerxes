@@ -122,5 +122,6 @@ public class ChatUI : Form
         if (e.KeyChar != (char)Keys.Enter) return;
 
         SendButton_Click(sender, e);
+        e.Handled = true;
     }
 }

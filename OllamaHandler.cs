@@ -14,8 +14,9 @@ internal class OllamaHandler
     public static readonly OllamaApiClient APIClient = new(OllamaServer.ServerUrl, "qwen3:8b");
     public static readonly OllamaServer OllamaServer = new();
     public Chat? CurrentChat { get; private set; }
-    private readonly List<object> tools;
-    public OllamaHandler()
+    private static readonly List<object> tools;
+    public static object[] GetTools() => [.. tools];
+    static OllamaHandler()
     {
         tools = GenerateTools();
     }
@@ -79,7 +80,7 @@ internal class OllamaHandler
         var methods = typeof(FileTools).GetMethods(
             BindingFlags.Public |
             BindingFlags.Static |
-            BindingFlags.DeclaredOnly
+            BindingFlags.DeclaredOnly 
         ).ToList();
         // Get all public static methods from XerxesTools
         methods.AddRange(typeof(XerxesTools).GetMethods(

@@ -55,6 +55,16 @@ public class XerxesTools
         return "Memory information collected.";
     }
     /// <summary>
+    /// Lists all of the availale external tools that Xerxes can use.
+    /// </summary>
+    [OllamaTool]
+    public static string ListAllTools()
+    {
+        var tools = OllamaHandler.GetTools();
+        var toolNames = tools.Select(t => t.GetType().Name).ToList();
+        return string.Join("\n", toolNames);
+    }
+    /// <summary>
     /// Lists all custom instructions from Xerxes' behavior.
     /// </summary>
     [OllamaTool]
