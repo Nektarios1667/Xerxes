@@ -11,6 +11,7 @@
 
   <ItemGroup>
     <PackageReference Include="GHSoftware.MarkdownToRtf" Version="0.1.0" />
+    <PackageReference Include="InputSimulator" Version="1.0.4" />
     <PackageReference Include="NAudio" Version="3.3.0" />
     <PackageReference Include="OllamaSharp" Version="5.5.2" />
   </ItemGroup>

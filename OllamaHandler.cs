@@ -36,7 +36,7 @@ internal class OllamaHandler
                 Temperature = 0.8f,
                 TopP = 0.8f,
                 TopK = 30,
-                NumPredict = 512,
+                NumPredict = 1024,
                 RepeatPenalty = 1.2f,
             }
         };
@@ -75,7 +75,7 @@ internal class OllamaHandler
 
     public static List<object> GenerateTools()
     {
-        // Get all public static methods from ComputerTools
+        // Get all public static methods from FileTools
         var methods = typeof(FileTools).GetMethods(
             BindingFlags.Public |
             BindingFlags.Static |
@@ -89,6 +89,12 @@ internal class OllamaHandler
         ));
         // Get all public static methods from ComputerTools
         methods.AddRange(typeof(ComputerTools).GetMethods(
+            BindingFlags.Public |
+            BindingFlags.Static |
+            BindingFlags.DeclaredOnly
+        ));
+        // Get all public static methods from InputTools
+        methods.AddRange(typeof(InputTools).GetMethods(
             BindingFlags.Public |
             BindingFlags.Static |
             BindingFlags.DeclaredOnly
