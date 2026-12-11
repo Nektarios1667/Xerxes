@@ -23,6 +23,7 @@ public class ChatUI : Form
     private void InitializeComponent()
     {
         components = new System.ComponentModel.Container();
+        System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(ChatUI));
         contextMenuStrip1 = new ContextMenuStrip(components);
         ChatBox = new RichTextBox();
         MessageBox = new TextBox();
@@ -76,6 +77,7 @@ public class ChatUI : Form
         Controls.Add(SendButton);
         Controls.Add(MessageBox);
         Controls.Add(ChatBox);
+        Icon = (Icon)resources.GetObject("$this.Icon");
         Name = "ChatUI";
         Text = "Xerxes";
         ResumeLayout(false);
