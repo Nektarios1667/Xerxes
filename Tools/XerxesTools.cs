@@ -4,6 +4,8 @@ using System.Diagnostics;
 using System.Runtime.InteropServices;
 using Xerxes;
 
+namespace Xerxes.Tools
+{
 /// <summary>
 /// General tools for Xerxes Windows PC Assistant options.
 /// </summary>
@@ -112,4 +114,5 @@ public class XerxesTools
         Environment.Exit(0);
         return "Exiting Ollama server.";
     }
+}
 }

@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.Reflection;
 using System.Text;
 using System.Transactions;
+using Xerxes.Tools;
 
 namespace Xerxes;
 
@@ -127,6 +128,12 @@ internal class OllamaHandler
         ));
         // Get all public static methods from WebTools
         methods.AddRange(typeof(WebTools).GetMethods(
+            BindingFlags.Public |
+            BindingFlags.Static |
+            BindingFlags.DeclaredOnly
+        ));
+        // Get all public static methods from SpotifyTools
+        methods.AddRange(typeof(SpotifyTools).GetMethods(
             BindingFlags.Public |
             BindingFlags.Static |
             BindingFlags.DeclaredOnly

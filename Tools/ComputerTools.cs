@@ -1,6 +1,8 @@
 ﻿using System.Diagnostics;
 using OllamaSharp;
 
+namespace Xerxes.Tools
+{
 /// <summary>
 /// General computer tools for Xerxes Windows PC Assistant.
 /// </summary>
@@ -237,4 +239,5 @@ public class ComputerTools
             return $"Failed to take screenshot: {ex.Message}";
         }
     }
+}
 }
