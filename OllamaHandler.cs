@@ -7,6 +7,7 @@ using System.Reflection;
 using System.Text;
 using System.Transactions;
 using Xerxes.Tools;
+using Xerxes.Helpers;
 
 namespace Xerxes;
 
@@ -80,7 +81,7 @@ internal class OllamaHandler
 
     public async Task<bool> SendMessage(string message)
     {
-        if (CurrentChat == null) return true;
+        if (CurrentChat == null) return false;
 
         if (message.ToLower() == "exit")
         {

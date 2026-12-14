@@ -2,6 +2,7 @@
 using System.Text.RegularExpressions;
 using System.Windows.Forms;
 using Xerxes;
+using Xerxes.Helpers;
 using static System.Net.Mime.MediaTypeNames;
 
 public class ChatUI : Form
@@ -37,6 +38,7 @@ public class ChatUI : Form
         // 
         // ChatBox
         // 
+        ChatBox.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
         ChatBox.BackColor = Color.FromArgb(70, 70, 70);
         ChatBox.Font = new System.Drawing.Font("Cascadia Mono", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
         ChatBox.ForeColor = Color.White;
@@ -50,6 +52,7 @@ public class ChatUI : Form
         // 
         // MessageBox
         // 
+        MessageBox.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
         MessageBox.BackColor = Color.FromArgb(90, 90, 90);
         MessageBox.Font = new System.Drawing.Font("Cascadia Mono", 12F);
         MessageBox.ForeColor = Color.White;
@@ -61,6 +64,7 @@ public class ChatUI : Form
         // 
         // SendButton
         // 
+        SendButton.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
         SendButton.BackColor = Color.Transparent;
         SendButton.Location = new Point(1158, 653);
         SendButton.Name = "SendButton";
@@ -93,6 +97,8 @@ public class ChatUI : Form
 
     private async void SendButton_Click(object sender, EventArgs e)
     {
+        if (OllamaHandler.CurrentChat == null) return;
+
         string message = MessageBox.Text;
         MessageBox.Text = "";
         ChatHandler.Output($"**User:** {message}");

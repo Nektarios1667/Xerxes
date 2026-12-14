@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using MarkdownToRtf;
 
-namespace Xerxes;
+namespace Xerxes.Helpers;
 
 internal static class ChatHandler
 {

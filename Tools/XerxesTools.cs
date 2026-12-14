@@ -3,6 +3,7 @@ using OllamaSharp.Models;
 using System.Diagnostics;
 using System.Runtime.InteropServices;
 using Xerxes;
+using Xerxes.Helpers;
 
 namespace Xerxes.Tools
 {
