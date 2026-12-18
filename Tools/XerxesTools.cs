@@ -115,4 +115,22 @@ public class XerxesTools
         Environment.Exit(0);
         return "Exiting Ollama server.";
     }
+    /// <summary>
+    /// Saves the current chat to a text file at the specified path.
+    /// </summary>
+    [OllamaTool]
+    public static string SaveChat(string path)
+    {
+        if (string.IsNullOrWhiteSpace(path)) return "Path cannot be empty.";
+        try
+        {
+            var chatHistory = ChatHandler.GetAllText();
+            File.WriteAllText(path, chatHistory);
+            return $"Chat saved successfully to {path}.";
+        }
+        catch (Exception ex)
+        {
+            return $"Failed to save chat: {ex.Message}";
+        }
+    }
 }

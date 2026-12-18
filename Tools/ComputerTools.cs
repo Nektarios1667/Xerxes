@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Threading.Tasks.Dataflow;
 using OllamaSharp;
 using WindowsInput;
 
@@ -195,7 +196,55 @@ public class ComputerTools
             return $"Failed to read file: {ex.Message}";
         }
     }
+    /// <summary>
+    /// Opens the specified group of apps.
+    /// </summary>
+    [OllamaTool]
+    public static string OpenAppGroup(string group)
+    {
+        group = group.ToLower().Trim();
 
+        // Programming
+        if (group == "programming")
+        {
+            // Open visual studio code, chrome w/ spotify + chatgpt, and file explorer at C:\Users\nekta\source\repos
+            Process.Start(new ProcessStartInfo { FileName = @"C:\Program Files\Google\Chrome\Application\chrome.exe", ArgumentList = { "--new-window", "https://open.spotify.com/collection/tracks", "https://chatgpt.com/" }, UseShellExecute = true });
+            Process.Start(new ProcessStartInfo { FileName = @"C:\ProgramData\Microsoft\Windows\Start Menu\Visual Studio.lnk", UseShellExecute = true });
+            Process.Start(new ProcessStartInfo { FileName = @"C:\Windows\explorer.exe", Arguments = @"C:\Users\nekta\source\repos", UseShellExecute = true });
+        }
+
+        // School work
+        else if (group == "school")
+        {
+            // Open chrome w/ spotify + chatgpt, then another window w/ mcps
+            Process.Start(new ProcessStartInfo { FileName = @"C:\Program Files\Google\Chrome\Application\chrome.exe", ArgumentList = { "--new-window", "https://open.spotify.com/collection/tracks", "https://chatgpt.com/" }, UseShellExecute = true });
+            Process.Start(new ProcessStartInfo { FileName = @"C:\Program Files\Google\Chrome\Application\chrome.exe", ArgumentList = { "--new-window", "https://myapps.classlink.com/home", @"https://marionschools.instructure.com/?login_success=1" }, UseShellExecute = true });
+        }
+
+        // Gaming
+        else if (group == "gaming")
+        {
+            // Open steam, epic games, and discord
+            Process.Start(new ProcessStartInfo { FileName = @"C:\Program Files (x86)\Steam\steam.exe", UseShellExecute = true });
+            Process.Start(new ProcessStartInfo { FileName = @"C:\Users\nekta\AppData\Local\Epic Games\Launcher\EpicGamesLauncher.exe", UseShellExecute = true });
+        }
+
+        // Scrolling
+        else if (group == "scrolling")
+        {
+            // Open chrome w/ spotify + chatgpt, then another window w/ instagram
+            Process.Start(new ProcessStartInfo { FileName = @"C:\Program Files\Google\Chrome\Application\chrome.exe", ArgumentList = { "--new-window", "https://open.spotify.com/collection/tracks", "https://chatgpt.com/" }, UseShellExecute = true });
+            Process.Start(new ProcessStartInfo { FileName = @"C:\Program Files\Google\Chrome\Application\chrome.exe", ArgumentList = { "--new-window", "https://www.instagram.com/" }, UseShellExecute = true });
+        }
+
+        else
+            return $"App group '{group}' not recognized.";
+
+
+        if (string.IsNullOrWhiteSpace(group)) return "App group name cannot be empty.";
+        // Implementation for opening app group
+        return $"Successfully opened app group: {group}";
+    }
     /// <summary>
     /// Sets the general pc volume.
     /// </summary>

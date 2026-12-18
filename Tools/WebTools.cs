@@ -45,4 +45,20 @@ public class WebTools
             return Task.FromResult($"Failed to get Wikipedia information: {ex.Message}");
         }
     }
+    /// <summary>Opens the specified url in a new Chrome window</summary>
+    [OllamaTool]
+    public static Task<string> OpenUrl(string url)
+    {
+        if (string.IsNullOrWhiteSpace(url)) return Task.FromResult("URL cannot be empty.");
+        try
+        {
+            Process.Start(new ProcessStartInfo("chrome", url) { UseShellExecute = true });
+
+            return Task.FromResult($"Opened URL: {url}");
+        }
+        catch (Exception ex)
+        {
+            return Task.FromResult($"Failed to open URL: {ex.Message}");
+        }
+    }
 }
