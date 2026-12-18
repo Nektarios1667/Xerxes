@@ -1,8 +1,9 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using OllamaSharp;
+using WindowsInput;
 
-namespace Xerxes.Tools
-{
+namespace Xerxes.Tools;
+
 /// <summary>
 /// General computer tools for Xerxes Windows PC Assistant.
 /// </summary>
@@ -240,4 +241,4 @@ public class ComputerTools
         }
     }
 }
-}
+

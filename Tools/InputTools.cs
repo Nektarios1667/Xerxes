@@ -2,8 +2,8 @@
 using OllamaSharp;
 using WindowsInput;
 
-namespace Xerxes.Tools
-{
+namespace Xerxes.Tools;
+
 /// <summary>
 /// Keyboard and mouse tools for Xerxes Windows PC Assistant.
 /// </summary>
@@ -80,5 +80,4 @@ public class InputTools
         sim.Keyboard.TextEntry(text);
         return $"Typed text: {text}";
     }
-}
 }

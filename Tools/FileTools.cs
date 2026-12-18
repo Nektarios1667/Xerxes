@@ -1,8 +1,8 @@
 ﻿using System.Diagnostics;
 using OllamaSharp;
 
-namespace Xerxes.Tools
-{
+namespace Xerxes.Tools;
+
 /// <summary>
 /// File related tools for Xerxes Windows PC Assistant.
 /// </summary>
@@ -179,5 +179,4 @@ public class FileTools
             return $"Failed to write to file: {ex.Message}";
         }
     }
-}
 }

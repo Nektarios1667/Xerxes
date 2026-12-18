@@ -6,8 +6,8 @@ using System.Text;
 using WindowsInput;
 using WindowsInput.Native;
 
-namespace Xerxes.Tools
-{
+namespace Xerxes.Tools;
+
 /// <summary>
 /// Tools used for controlling media and spotify.
 /// </summary>
@@ -96,5 +96,4 @@ public class SpotifyTools
             return $"Failed to go to previous media: {ex.Message}";
         }
     }
-}
 }

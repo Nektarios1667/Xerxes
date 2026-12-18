@@ -4,8 +4,8 @@ using System.Diagnostics;
 using System.Runtime.InteropServices;
 using Xerxes;
 
-namespace Xerxes.Tools
-{
+namespace Xerxes.Tools;
+
 /// <summary>
 /// Web tools for Xerxes Windows PC Assistant options.
 /// </summary>
@@ -45,5 +45,4 @@ public class WebTools
             return Task.FromResult($"Failed to get Wikipedia information: {ex.Message}");
         }
     }
-}
 }
